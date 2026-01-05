@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Sistem Evaluasi Pembelajaran - Penilaian Kognitif</title>
+    <meta content="Sistem Evaluasi Pembelajaran Interaktif untuk materi Penilaian Kognitif." name="description" />
+    <meta content="penilaian kognitif, evaluasi pembelajaran, taksonomi bloom, uji kompetensi, modul interaktif" name="keywords" />
+
+    <link rel="apple-touch-icon-precomposed" sizes="57x57" href="favicon/apple-touch-icon-57x57.png" />
+    <meta name="application-name" content="&nbsp;" />
+    <meta name="msapplication-TileColor" content="#FFFFFF" />
+    <link rel="icon" type="image/png" href="favicon/favicon-196x196.png" sizes="196x196" />
+
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="assets/vendor/icofont/icofont.min.css" rel="stylesheet" />
+    <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet" />
+    <link href="assets/vendor/venobox/venobox.css" rel="stylesheet" />
+    <link href="assets/vendor/owl.carousel/assets/owl.carousel.min.css" rel="stylesheet" />
+    <link href="assets/vendor/aos/aos.css" rel="stylesheet" />
+
+    <link href="assets/css/style.css" rel="stylesheet" />
+    <link href="assets/css/style-ku.css" rel="stylesheet" />
+    
+        <style>
+        /* ========================================================== */
+        /* 🎨 Custom CSS untuk Tampilan Friendly & Interaktif */
+        /* ========================================================== */
+
+        :root {
+            /* >>> TEMA TERANG (LIGHT THEME) - Standar Anda <<< */
+            --color-primary: #0A3D62; /* Biru Tua (Deep Navy) - Utama */
+            --color-secondary: #4A90E2; /* Soft Blue/Sky Blue untuk Aksen */
+            --color-text-dark: #333333; /* Teks Utama */ 
+            --color-bg-light: #F8F8F8; /* Latar Belakang */ 
+            --color-card-light: #FFFFFF; /* Warna Card/Modal */ 
+            --color-error: #D32F2F; /* Merah */
+            --color-success: #388E3C; /* Hijau */
+            --color-shadow: rgba(10, 61, 98, 0.1); /* Bayangan Lembut */ 
+            /* Warna untuk Game Modul 6 */
+            --color-game-kko: #FF5722; /* Oranye Terbakar */
+            --color-game-susun: #00BCD4; /* Cyan */
+        }
+
+        .dark-theme {
+            /* >>> PERUBAHAN TEMA GELAP YANG LEBIH NYAMAN (Optimized Dark Mode) <<< */
+            
+            /* 1. Warna Utama (Primary Color) - Harus terang di latar gelap */
+            --color-primary: #BB86FC; /* Violet/Purple Soft (Sesuai MD Standard) */
+            
+            /* 2. Warna Aksen (Secondary Color) - Warna kontras yang cerah */
+            --color-secondary: #03DAC6; /* Teal/Cyan Soothing */
+
+            /* 3. Warna Latar Belakang dan Kedalaman */
+            --color-bg-light: #121212; /* Latar Belakang Sangat Gelap (Hampir Hitam) */
+            --color-card-light: #1E1E1E; /* Warna Card/Modal, memberi kedalaman (Elevated Surface) */
+            --color-surface-hover: #292929; /* Untuk efek hover di card */
+            
+            /* 4. Warna Teks */
+            --color-text-dark: #EDEDED; /* Teks Utama (Off-White, Opasitas 87%) */
+            --color-text-secondary: #A0A0A0; /* Teks Sekunder (Opasitas 60%) */
+            
+            /* 5. Warna Status */
+            --color-error: #CF6679; /* Merah Muda Soft untuk Error */
+            --color-success: #50C878; /* Hijau Soft untuk Sukses */
+            
+            /* 6. Bayangan */
+            --color-shadow: rgba(255, 255, 255, 0.15); /* Bayangan putih opasitas rendah */ 
+            
+            /* Warna Game di Dark Mode */
+            --color-game-kko: #FFAB91;
+            --color-game-susun: #4DD0E1; 
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--color-bg-light);
+            background: linear-gradient(135deg, var(--color-bg-light) 0%, #EEEEEE 50%, var(--color-bg-light) 100%);
+            background-attachment: fixed;
+            color: var(--color-text-dark);
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        /* Memastikan body di dark-theme hanya menggunakan warna solid */
+        .dark-theme body {
+            background: var(--color-bg-light);
+            background-attachment: fixed;
+        }
+
+        /* Navigasi */
+        #header { transition: all ease-in-out 0.3s; background: var(--color-primary); z-index: 100; } 
+        .dark-theme .nav-menu a:hover, .dark-theme .nav-menu .active a { 
+            color: var(--color-primary); 
+            background: var(--color-surface-hover); 
+        }
+        .dark-theme .nav-menu a { color: var(--color-text-dark); background: rgba(255, 255, 255, 0.05); } 
+        .mobile-nav-toggle { background: var(--color-secondary); }
+
+        /* === PERUBAHAN FONT HERO === */
+        #hero h1 { 
+            font-size: 64px; 
+            font-weight: 700; 
+            line-height: 56px; 
+            color: var(--color-secondary); 
+        }
+        #hero p { 
+            color: var(--color-text-dark); 
+            font-size: 26px; 
+        }
+        #hero p span { 
+            color: var(--color-secondary); 
+            border-bottom: 3px solid var(--color-primary); 
+        }
+        .dark-theme #hero h1, .dark-theme #hero p span {
+            color: var(--color-secondary); 
+        }
+        .dark-theme #hero p { 
+            color: var(--color-text-dark); 
+        }
+        .dark-theme #hero p span {
+            border-bottom: 3px solid var(--color-primary); 
+        }
+        /* === AKHIR PERUBAHAN WARNA FONT HERO === */
+        
+        /* Modul Bar Styling - TIDAK DIGUNAKAN LAGI, DIGANTI folder-card */
+        .content-container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+        
+        /* ========================================================== */
+        /* >>> STYLING BARU: FOLDER HORIZONTAL (Point 5) <<< */
+        /* ========================================================== */
+        .folder-card {
+            background-color: var(--color-card-light);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 20px var(--color-shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%; /* Penting untuk tampilan berjejer */
+            border-top: 5px solid var(--color-secondary); /* Border Aksen */
+        }
+
+        .dark-theme .folder-card {
+            border-top: 5px solid var(--color-primary); /* Border Aksen Dark Mode */
+        }
+
+        .folder-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Modul List inside the folder card (Point 4: Compactness) */
+        .modul-list-compact .list-group-item {
+            display: flex; /* Untuk meratakan konten dan tombol */
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f7f7f7;
+            border: none;
+            margin-top: 5px;
+            border-radius: 5px;
+            padding: 10px 15px;
+            font-size: 0.95em;
+            font-weight: 500;
+        }
+        .dark-theme .modul-list-compact .list-group-item {
+             background-color: var(--color-surface-hover);
+             color: var(--color-text-dark);
+        }
+        
+        /* Tombol & Modal (Disesuaikan agar konsisten) */
+        .btn-video { background-color: #F98866; color: white; } 
+        .btn-materi-btn { background-color: #58CCED; color: var(--color-primary); } 
+        .btn-latihan { background-color: #FFC94A; color: var(--color-primary); }
+        .btn-primary { background-color: var(--color-primary); color: white; } 
+
+        /* Warna Tombol di Dark Mode */
+        .dark-theme .btn-primary { background-color: var(--color-primary); color: var(--color-text-dark); }
+        .dark-theme .btn-video { background-color: #FF9E6F; color: var(--color-text-dark); } 
+        .dark-theme .btn-materi-btn { background-color: #79D1FF; color: #121212; } 
+        .dark-theme .btn-latihan { background-color: #FFE680; color: #121212; } 
+        
+        /* ========================================================== */
+        /* >>> PERUBAHAN CSS UNTUK MENENGAHKAN MODAL <<< */
+        /* ========================================================== */
+        .modal { 
+    /* Tetap disembunyikan secara default */
+    display: none; /* <--- KUNCI PERBAIKAN! */
+
+    z-index: 10000; 
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto; 
+    background-color: rgba(0, 0, 0, 0.7); 
+    
+    /* Properti Flexbox untuk pemusatan konten saat JavaScript MENGAKTIFKAN modal */
+    /* Properti ini dipertahankan, tetapi tidak akan aktif sampai JS mengubah display menjadi flex */
+    justify-content: center; 
+    align-items: center; 
+    padding: 20px; 
+}
+        
+        /* Aturan ini memastikan modal akan muncul di tengah, tetapi kita harus menonaktifkan display:flex di JS */
+        /* Kita hanya akan menampilkan display:flex ketika modal dibuka, lihat bagian JS. */
+        
+        .modal-content { 
+            color: var(--color-text-dark); 
+            background-color: var(--color-card-light); 
+            margin: auto; /* Untuk memastikan kompatibilitas */
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px var(--color-shadow);
+            max-width: 90%;
+            position: relative;
+            /* Tambahkan ini untuk mencegah masalah ketika align-items: center digunakan */
+            margin-top: 0; 
+            margin-bottom: 0;
+        }
+        
+        .quiz-content {
+            max-width: 700px; /* Lebar yang lebih cocok untuk konten kuis */
+        }
+        /* ========================================================== */
+        
+        .floating-btn { background-color: var(--color-secondary); z-index: 10000; }
+        
+        .dark-theme .floating-btn {
+            background-color: var(--color-primary); 
+            color: var(--color-text-dark);
+        }
+        /* Quiz Options */
+        #question-area label { display: block; margin: 10px 0; padding: 10px; border: 1px solid #ccc; border-radius: 5px; cursor: pointer; transition: background-color 0.2s; }
+        #question-area label:hover { background-color: #f0f0f0; }
+        .dark-theme #question-area label { border-color: #444; color: var(--color-text-dark); }
+        .dark-theme #question-area label:hover { background-color: var(--color-surface-hover); }
+        
+        /* New Styles for #instruction section */
+        .instruction-card {
+            background-color: var(--color-card-light);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px var(--color-shadow);
+            border-left: 5px solid var(--color-primary);
+        }
+        .instruction-card h4 {
+            color: var(--color-primary);
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        .instruction-card h4 i {
+            margin-right: 10px;
+            color: var(--color-secondary);
+            font-size: 1.5em;
+        }
+        .dark-theme .instruction-card {
+            border-left: 5px solid var(--color-secondary);
+        }
+        .dark-theme .instruction-card h4 {
+            color: var(--color-secondary);
+        }
+        
+        /* ========================================================== */
+        /* >>> STYLING BARU: TIM PENYUSUN (Credits) <<< */
+        /* ========================================================== */
+        .credits {
+            padding: 60px 0;
+            background-color: var(--color-bg-light); 
+        }
+
+        .member-card {
+            text-align: center;
+            padding: 30px 20px;
+            background: var(--color-card-light);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px var(--color-shadow);
+            transition: 0.3s;
+            height: 100%; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .member-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .member-img {
+            margin: 0 auto 15px auto;
+            border-radius: 50%; /* Membuat bingkai bundar */
+            overflow: hidden;
+            width: 150px;
+            height: 150px;
+            border: 5px solid var(--color-secondary); /* Border aksen */
+            transition: 0.3s;
+        }
+
+        .dark-theme .member-img {
+             border: 5px solid var(--color-primary); /* Border aksen dark mode */
+        }
+        
+        .member-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .member-info h4 {
+            font-weight: 700;
+            margin-bottom: 5px;
+            font-size: 1.25em;
+            color: var(--color-primary);
+        }
+
+        .member-info span {
+            display: block;
+            font-size: 0.9em;
+            color: var(--color-secondary);
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .dark-theme .member-info h4 {
+             color: var(--color-text-dark);
+        }
+        .dark-theme .member-info span {
+             color: var(--color-primary);
+        }
+        /* AKHIR STYLING TIM PENYUSUN */
+
+        </style>
+</head>
+
+<body class="light-theme">
+
+    <div id="notification-area" class="notification"></div>
+    
+    <button type="button" class="mobile-nav-toggle d-xl-none">
+        <i class="icofont-navigation-menu"></i>
+    </button>
+
+    <header id="header" class="d-flex flex-column justify-content-center">
+        <div class="d-flex justify-content-end align-items-center p-3">
+             <button id="theme-toggle" class="interactive-btn" aria-label="Toggle light and dark mode" style="background: none; border: none; color: white; font-size: 1.5em; cursor: pointer; transition: color 0.2s;">
+                <i class="fas fa-sun"></i>
+            </button>
+        </div>
+        
+        <nav class="nav-menu">
+            <ul> 
+                <li class="active">
+                    <a href="#hero"><i class="bx bx-home"></i> <span>Beranda</span></a>
+                </li>
+                <li>
+                    <a href="#instruction"><i class="bx bx-info-circle"></i> <span>Tujuan & Petunjuk</span></a>
+                </li>
+                <li>
+                    <a href="#about"><i class="bx bx-book-open"></i> <span>Modul Utama</span></a>
+                </li>
+                <li>
+                    <a href="#credits"><i class="bx bx-group"></i> <span>Tim Penyusun</span></a>
+                </li>
+                <li>
+                    <a href="javascript:void(0)" id="open-ai-chat-nav" class="interactive-btn"><i class="bx bx-envelope"></i> <span>Tanya Asisten AI</span></a>
+                </li>
+            </ul>
+        </nav>
+        </header>
+    <section id="hero" class="d-flex flex-column justify-content-center">
+        <div class="container hero-container" data-aos="zoom-in" data-aos-delay="100">
+            <h1>Sistem Evaluasi Pembelajaran</h1>
+            <p>
+                Pelajari Lebih Dalam Tentang <br />
+                <span
+                    class="typed"
+                    data-typed-items="Penilaian Kognitif|Taksonomi Bloom|Pengukuran HOTS"
+                ></span>
+            </p>
+            <p style="font-size: 1.1em; margin-top: 10px;">
+                
+        
+            </p>
+            </div>
+    </section>
+    <main id="main">
+        
+        <section id="instruction" class="instruction">
+            <div class="container content-container" data-aos="fade-up"> <backgroung-image: "hero-bg3.jpg"
+                <div class="section-title">
+                    <h2 class="text-center" style="color: var(--color-primary); margin-bottom: 30px; padding-bottom: 10px; border-bottom: 2px solid var(--color-secondary);">
+                        TUJUAN PEMBELAJARAN & PETUNJUK
+                    </h2>
+                    <p class="text-center">Pastikan Anda memahami tujuan dan alur penggunaan sistem ini untuk mencapai hasil belajar maksimal.</p>
+                </div>
+                
+                <div class="row">
+                    <div class="col-lg-6 mb-4">
+                        <div class="instruction-card" data-aos="fade-right" data-aos-delay="100">
+                            <h4><i class="fas fa-bullseye"></i> Tujuan Pembelajaran</h4>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check-circle" style="color: var(--color-success); margin-right: 8px;"></i> Memahami konsep dasar dan tujuan dari penilaian kognitif.</li>
+                                <li><i class="fas fa-check-circle" style="color: var(--color-success); margin-right: 8px;"></i> Menguasai Taksonomi Bloom (revisi) dari level C1 hingga C6.</li>
+                                <li><i class="fas fa-check-circle" style="color: var(--color-success); margin-right: 8px;"></i> Mampu menyusun instrumen (soal) yang valid, reliabel, dan objektif.</li>
+                                <li><i class="fas fa-check-circle" style="color: var(--color-success); margin-right: 8px;"></i> Mampu menyusun soal yang mengukur HOTS (C4, C5, C6).</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-6 mb-4">
+                        <div class="instruction-card" data-aos="fade-left" data-aos-delay="200" style="border-left-color: var(--color-secondary);">
+                            <h4><i class="fas fa-info-circle"></i> Petunjuk Penggunaan Modul</h4>
+                            <ol class="list-unstyled">
+                                <li style="margin-bottom: 10px;"><strong style="color: var(--color-game-susun);">1. Akses Materi:</strong> Mulai dari Modul Pembelajaran (1-4). Tonton Video dan baca Materi PDF untuk setiap sub-modul.</li>
+                                <li style="margin-bottom: 10px;"><strong style="color: var(--color-game-kko);">2. Latihan Mandiri:</strong> Selesaikan tombol Latihan di setiap sub-modul untuk menguji pemahaman awal Anda.</li>
+                                <li style="margin-bottom: 10px;"><strong style="color: var(--color-success);">3. Uji Kompetensi:</strong> Setelah menguasai Modul 1-4, lanjutkan ke Uji Kompetensi untuk mendapatkan nilai akhir (target skor minimal 70).</li>
+                                <li style="margin-bottom: 10px;"><strong style="color: var(--color-error);">4. Bermain dan Berlatih:</strong> Gunakan menu Ayo Bermain! untuk melatih penguasaan KKO dan istilah kunci secara interaktif.</li>
+                                <li style="margin-bottom: 10px;"><strong style="color: var(--color-secondary);">5. Tanya AI:</strong> Gunakan tombol Tanya Asisten AI (di menu atau tombol melayang) untuk mendapatkan bantuan cepat terkait Penilaian Kognitif.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <hr />
+
+        <section id="about" class="about">
+            <div class="container content-container" data-aos="fade-up">
+                <div class="section-title">
+                    <h2 class="text-center" style="color: var(--color-primary); margin-bottom: 30px; padding-bottom: 10px; border-bottom: 2px solid var(--color-secondary);">
+                        STRUKTUR MODUL UTAMA 🚀
+                    </h2>
+                    <p class="text-center">Pilih salah satu Folder Utama di bawah ini. Selesaikan semua Modul Pembelajaran (1-4) sebelum mengikuti Uji Kompetensi.</p>
+                </div>
+                
+                <div class="row justify-content-center">
+                    
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="folder-card" data-aos="fade-up" data-aos-delay="100">
+                            <div style="color: var(--color-secondary); font-size: 2.5em; text-align: center;"><i class="fas fa-book-open"></i></div>
+                            <h3 class="text-center" style="color: var(--color-primary); margin: 10px 0 15px 0;">Modul Pembelajaran</h3>
+                            <p class="text-center text-muted" style="font-size: 0.9em;">4 Sub-Modul: Pahami konsep inti, Taksonomi Bloom, dan penyusunan instrumen (C1-C6).</p>
+                            
+                            <button class="btn btn-primary interactive-btn w-100 mt-3" type="button" data-toggle="collapse" data-target="#collapseModulPembelajaran" aria-expanded="false" aria-controls="collapseModulPembelajaran">
+                                Lihat Sub-Modul (1-4)
+                            </button>
+                            
+                            <div class="collapse mt-3" id="collapseModulPembelajaran">
+                                <ul class="list-group modul-list-compact">
+                                    <li class="list-group-item">
+                                        <span>1. Evaluasi Kognitif</span>
+                                        <div class="button-group-vertical d-flex flex-column gap-1">
+                                            <a href="https://youtu.be/MA6h4WouotI?si=sumawwoqMxVBKIaq" class="btn btn-video interactive-btn btn-sm">
+                                                <i class="fas fa-video"></i> Video
+                                            </a>
+                                            <a href="Evaluasi Hasil Belajar Kognitif.pdf" class="btn btn-materi-btn interactive-btn btn-sm">
+                                                <i class="fas fa-book-reader"></i> Materi
+                                            </a>
+                                            <button class="btn btn-latihan interactive-btn btn-sm" data-modul="2">
+                                                <i class="fas fa-pencil-alt"></i> Latihan
+                                            </button>
+                                        </div>
+                                    </li>
+                                    <li class="list-group-item">
+                                        <span>2. Cara Penyusunan</span>
+                                        <div class="button-group-vertical d-flex flex-column gap-1">
+                                            <a href="https://youtu.be/dTf7ADnQ3bQ?si=yEhuVlDslWo0RVHl" class="btn btn-video interactive-btn btn-sm">
+                                                <i class="fas fa-video"></i> Video
+                                            </a>
+                                            <a href="Langkah penyusunan.pdf" class="btn btn-materi-btn interactive-btn btn-sm">
+                                                <i class="fas fa-book-reader"></i> Materi
+                                            </a>
+                                            <button class="btn btn-latihan interactive-btn btn-sm" data-modul="2">
+                                                <i class="fas fa-pencil-alt"></i> Latihan
+                                            </button>
+                                        </div>
+                                    </li>
+                                    <li class="list-group-item">
+                                        <span>3. Instrumen Kognitif</span>
+                                        <div class="button-group-vertical d-flex flex-column gap-1">
+                                            <a href="https://youtu.be/vb4s-i9dhhk" class="btn btn-video interactive-btn btn-sm">
+                                                <i class="fas fa-video"></i> Video
+                                            </a>
+                                            <a href="Instrumen Kognitif.pdf" class="btn btn-materi-btn interactive-btn btn-sm">
+                                                <i class="fas fa-book-reader"></i> Materi
+                                            </a>
+                                            <button class="btn btn-latihan interactive-btn btn-sm" data-modul="2">
+                                                <i class="fas fa-pencil-alt"></i> Latihan
+                                            </button>
+                                        </div>
+                                    </li>
+                                    <li class="list-group-item">
+                                        <span>4. Teknik Penilaian</span>
+                                        <div class="button-group-vertical d-flex flex-column gap-1">
+                                            <a href="https://youtu.be/v9OjPm1AKqc?si=FbFYWZho6CdeWhVH" class="btn btn-video interactive-btn btn-sm">
+                                                <i class="fas fa-video"></i> Video
+                                            </a>
+                                            <a href="Instrumen Kognitif.pdf" class="btn btn-materi-btn interactive-btn btn-sm">
+                                                <i class="fas fa-book-reader"></i> Materi
+                                            </a>
+                                            <button class="btn btn-latihan interactive-btn btn-sm" data-modul="2">
+                                                <i class="fas fa-pencil-alt"></i> Latihan
+                                            </button>
+                                        </div>
+                                    </li>
+                                </ul>
+                                <p class="text-center mt-2" style="font-size:0.85em;">*Klik tombol Materi/Latihan untuk simulasi konten.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="folder-card" data-aos="fade-up" data-aos-delay="200" style="border-top-color: var(--color-success);">
+                            <div style="color: var(--color-success); font-size: 2.5em; text-align: center;"><i class="fas fa-award"></i></div>
+                            <h3 class="text-center" style="color: var(--color-primary); margin: 10px 0 15px 0;">Uji Kompetensi</h3>
+                            <p class="text-center text-muted" style="font-size: 0.9em;"> 1 Ujian Utama: Uji pemahaman menyeluruh Anda (20 Soal) dan raih skor minimal 70.</p>
+                            <div class="button-group modul-5-controls mt-3">
+                                <a href="https://forms.gle/mWxxWY58RiHwygvQA" class="btn btn-primary interactive-btn w-100" data-modul="5" id="start-quiz-btn" target="_blank">
+                                    <i class="fas fa-clipboard-list"></i> Mulai Ujian Sekarang!
+                                </a>
+                                </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="folder-card" data-aos="fade-up" data-aos-delay="300" style="border-top-color: var(--color-game-kko);">
+                            <div style="color: var(--color-game-kko); font-size: 2.5em; text-align: center;"><i class="fas fa-gamepad"></i></div>
+                            <h3 class="text-center" style="color: var(--color-primary); margin: 10px 0 15px 0;">Ayo Bermain!</h3>
+                            <p class="text-center text-muted" style="font-size: 0.9em;"> 2 Game Interaktif: Asah penguasaan KKO dan istilah kunci Taksonomi Bloom secara seru.</p>
+                            <div class="button-group modul-6-controls d-flex flex-column gap-2 mt-3">
+                                <button class="btn interactive-btn" style="background-color: var(--color-game-kko); color: white;" data-game="kko" id="start-kko-game-btn"><i class="fas fa-headset"></i> Tebak Level Kognitif</button>
+                                <button class="btn interactive-btn" style="background-color: var(--color-game-susun); color: white;" data-game="susun" id="start-susun-kata-btn"><i class="fas fa-puzzle-piece"></i> Susun Kata Kunci</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+                </div>
+        </section>
+        
+        <!-- <section id="credits" class="credits">
+            <div class="container content-container" data-aos="fade-up">
+                <div class="section-title">
+                    <h2 class="text-center" style="color: var(--color-primary); margin-bottom: 30px; padding-bottom: 10px; border-bottom: 2px solid var(--color-secondary);">
+                        TIM PENGEMBANG WEBSITE 💡
+                    </h2>
+                    <p class="text-center">Sistem Evaluasi Pembelajaran Interaktif ini disusun oleh kelompok tugas mata kuliah Evaluasi Pembelajaran.</p>
+                </div>
+
+                <h3 class="text-center mb-4" style="color: var(--color-secondary); font-weight: 600;"><i class="fas fa-chalkboard-teacher"></i> Dosen Pengampu/Pembimbing</h3>
+                <div class="row justify-content-center mb-5">
+                    <div class="col-lg-4 col-md-6 d-flex align-items-stretch">
+                        <div class="member-card" data-aos="zoom-in" data-aos-delay="100">
+                            <div class="member-img">
+                                <img src="https://via.placeholder.com/150/0A3D62/FFFFFF?text=Dosen" class="img-fluid rounded-circle" alt="Foto Dosen Pengampu">
+                            </div>
+                            <div class="member-info">
+                                <h4>Ibu Dwi Sulistyaningsih, S.Si.,M.Pd.</h4> 
+                                <span>Dosen Pengampu/Pembimbing</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="text-center mb-4" style="color: var(--color-secondary); font-weight: 600;"><i class="fas fa-users"></i> Tim Penyusun</h3>
+                <div class="row justify-content-center">
+                    
+                    <div class="col-lg-4 col-md-6 d-flex align-items-stretch mb-4">
+                        <div class="member-card" data-aos="zoom-in" data-aos-delay="100">
+                            <div class="member-img">
+                                <img src="https://via.placeholder.com/150/4A90E2/FFFFFF?text=Penyusun+1" class="img-fluid rounded-circle" alt="Foto Penyusun 1">
+                            </div>
+                            <div class="member-info">
+                                <h4>Nuning Tri W. (06)</h4>
+                                <span>Ketua Tim & Konten</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 d-flex align-items-stretch mb-4">
+                        <div class="member-card" data-aos="zoom-in" data-aos-delay="200">
+                            <div class="member-img">
+                                <img src="https://via.placeholder.com/150/4A90E2/FFFFFF?text=Penyusun+2" class="img-fluid rounded-circle" alt="Foto Penyusun 2">
+                            </div>
+                            <div class="member-info">
+                                <h4>Anindita Febriana Q (11)</h4>
+                                <span>Pengembang Soal</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 d-flex align-items-stretch mb-4">
+                        <div class="member-card" data-aos="zoom-in" data-aos-delay="300">
+                            <div class="member-img">
+                                <img src="https://via.placeholder.com/150/4A90E2/FFFFFF?text=Penyusun+3" class="img-fluid rounded-circle" alt="Foto Penyusun 3">
+                            </div>
+                            <div class="member-info">
+                                <h4>Tri Wulandari (13)</h4>
+                                <span>Desainer Grafis</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6 col-md-6 d-flex align-items-stretch mb-4">
+                        <div class="member-card" data-aos="zoom-in" data-aos-delay="400">
+                            <div class="member-img">
+                                <img src="https://via.placeholder.com/150/4A90E2/FFFFFF?text=Penyusun+4" class="img-fluid rounded-circle" alt="Foto Penyusun 4">
+                            </div>
+                            <div class="member-info">
+                                <h4>Lum Catun N (16)</h4>
+                                <span>Pengembang Web</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6 col-md-6 d-flex align-items-stretch mb-4">
+                        <div class="member-card" data-aos="zoom-in" data-aos-delay="500">
+                            <div class="member-img">
+                                <img src="https://via.placeholder.com/150/4A90E2/FFFFFF?text=Penyusun+5" class="img-fluid rounded-circle" alt="Foto Penyusun 5">
+                            </div>
+                            <div class="member-info">
+                                <h4>Anisatul Faizah (33)</h4>
+                                <span>Dokumentasi & Editor</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section> -->
+<style>
+/* ========================================================== */
+/* >>> CSS KHUSUS UNTUK BAGIAN CREDITS (TIM PENYUSUN HORIZONTAL & RATA TENGAH) <<< */
+/* ========================================================== */
+
+/* Wrapper untuk membuat scroll horizontal jika lebar konten melebihi layar */
+.team-carousel-wrapper {
+    overflow-x: auto; /* Memungkinkan gulir horizontal */
+    overflow-y: hidden;
+    width: 100%;
+    padding-bottom: 20px; 
+}
+
+/* Row menggunakan flex untuk memastikan semua card dalam satu baris */
+.team-row {
+    display: flex;
+    flex-wrap: nowrap; 
+    align-items: stretch; 
+    padding: 0; 
+    justify-content: center; 
+}
+
+/* Setiap item anggota tim */
+.team-member-item {
+    flex-shrink: 0;
+    width: 180px; 
+    margin: 0 8px; 
+}
+
+/* Penyesuaian agar member-card mengambil tinggi penuh */
+.member-card {
+    margin-bottom: 0 !important; 
+    height: 100%;
+    padding: 15px 10px; 
+    text-align: center;
+    background: var(--color-card-light, #fff); 
+    border-radius: 10px;
+    box-shadow: 0 4px 12px var(--color-shadow, rgba(0,0,0,0.1));
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.member-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px var(--color-shadow, rgba(0,0,0,0.2));
+}
+
+/* Ukuran Foto Anggota Tim (SATU BINGKAI LINGKARAN) */
+.member-card .member-img{
+    width: 90px; 
+    height: 90px;
+    border: 3px solid var(--color-secondary, #4A90E2); 
+    border-radius: 50%; /* Memastikan bentuk lingkaran */
+    object-fit: cover;
+}
+
+.member-card .member-info h4 {
+    font-size: 1em; 
+    margin-top: 10px;
+}
+
+/* Menyesuaikan tampilan Dosen agar tetap berada di tengah (SATU BINGKAI LINGKARAN) */
+.dosen-card {
+    width: 100%;
+    max-width: 400px; 
+    margin: auto; 
+}
+.dosen-card .member-img {
+    width: 120px; 
+    height: 120px;
+    border: 5px solid var(color-secondary, #4A90E2); 
+    border-radius: 50%; /* Memastikan bentuk lingkaran */
+}
+
+@media (max-width: 768px) {
+    .team-member-item {
+        width: 140px; 
+    }
+}
+</style>
+
+<section id="credits" class="credits">
+    <div class="container content-container" data-aos="fade-up">
+        <div class="section-title">
+            <h2 class="text-center" style="color: var(--color-primary); margin-bottom: 30px; padding-bottom: 10px; border-bottom: 2px solid var(--color-secondary);">
+                TIM PENGEMBANG WEBSITE 💡
+            </h2>
+            <p class="text-center">Sistem Evaluasi Pembelajaran Interaktif ini disusun oleh kelompok tugas mata kuliah Evaluasi Pembelajaran.</p>
+        </div>
+
+        <h3 class="text-center mb-4" style="color: var(--color-secondary); font-weight: 600;"><i class="fas fa-user"></i> Dosen Pengampu</h3>
+            <div class="col-lg-12 d-flex justify-content-center">
+                <div class="member-card dosen-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="member-img">
+                        <img src="assets/img/Penyusun1..jfif" class="img-fluid rounded-circle" alt="Foto Dosen Pengampu">
+                    </div>
+                    <div class="member-info">
+                        <h4>Ibu Dwi Sulistyaningsih, S.Si.,M.Pd.</h4> 
+                        <span>Dosen Pengampu/Pembimbing</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="text-center mb-4" style="color: var(--color-secondary); font-weight: 600;"><i class="fas fa-users"></i> Tim Penyusun</h3>
+        
+        <div class="team-carousel-wrapper">
+            <div class="team-row">
+                
+                <div class="team-member-item" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="member-card">
+                        <div class="member-img">
+                            <img src="assets/img/Penyusun1..jfif" class="img-fluid" alt="Foto Penyusun 1">
+                        </div>
+                        <div class="member-info">
+                            <h4>Nuning Tri W. (06)</h4>
+                            <span>Penyusun Content</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-member-item" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="member-card">
+                        <div class="member-img">
+                            <img src="assets/img/member33.png" class="img-fluid" alt="Foto Penyusun 2">
+                        </div>
+                        <div class="member-info">
+                            <h4>Anindita Febriana Q. (11)</h4>
+                            <span>Penyusun Content</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-member-item" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="member-card">
+                        <div class="member-img">
+                            <img src="assets/img/member22.jpeg" class="img-fluid" alt="Foto Penyusun 3">
+                        </div>
+                        <div class="member-info">
+                            <h4>Tri Wulandari (13)</h4>
+                            <span>Pengembang Website dan Content</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-member-item" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="member-card">
+                        <div class="member-img">
+                            <img src="assets/img/member4.jpeg" class="img-fluid" alt="Foto Penyusun 4">
+                        </div>
+                        <div class="member-info">
+                            <h4>Lum Catun N. (16)</h4>
+                            <span>Penyusun Content</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-member-item" data-aos="zoom-in" data-aos-delay="500">
+                    <div class="member-card">
+                        <div class="member-img">
+                            <img src="assets/img/member5.jpeg" class="img-fluid" alt="Foto Penyusun 5">
+                        </div>
+                        <div class="member-info">
+                            <h4>Anisatul Faizah (33)</h4>
+                            <span>Penyusun Content</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        
+        <p class="text-center text-muted mt-4" style="font-style: italic; font-size: 0.9em;">
+            *Di perangkat seluler atau layar kecil, geser daftar di atas ke samping untuk melihat semua anggota.
+        </p>
+    </div>
+</section>
+    
+        </main>
+    <button id="ai-toggle-btn" class="floating-btn interactive-btn" aria-label="Tanya Asisten AI">
+        <i class="fas fa-robot"></i>
+    </button>
+    
+    <div id="ai-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn interactive-btn">&times;</span>
+            <h3>🤖 Asisten Pembelajaran AI</h3>
+            <div class="ai-input-group">
+                <input type="text" id="ai-question" placeholder="Ketik pertanyaan Anda tentang Penilaian Kognitif...">
+                <button id="ai-send-btn" class="btn btn-primary interactive-btn"><i class="fas fa-paper-plane"></i> Kirim</button>
+            </div>
+            <div id="ai-response" class="ai-response-area">
+                <p>Jawaban AI akan ditampilkan di sini.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div id="quiz-modal" class="modal">
+        <div class="modal-content quiz-content">
+            <span class="close-btn interactive-btn" id="close-quiz-btn">&times;</span>
+            <h3 id="quiz-title">Ujian Kompetensi Penilaian Kognitif</h3>
+            <div class="progress-container" style="position: relative;">
+                <div class="progress-bar" id="quiz-progress"></div>
+                <div class="progress-text" id="quiz-progress-text">Soal 0 dari 20</div>
+            </div>
+            <div id="question-area">
+                </div>
+            <div id="quiz-controls">
+                <button class="btn btn-primary interactive-btn" id="next-question-btn" disabled>Soal Selanjutnya</button>
+                <button class="btn btn-latihan interactive-btn" id="submit-quiz-btn" style="display: none;">Selesai & Cek Skor</button>
+            </div>
+            <div id="quiz-result" class="ai-response-area" style="display: none;">
+                </div>
+        </div>
+    </div>
+    
+    <div id="kko-game-modal" class="modal">
+        <div class="modal-content quiz-content" style="max-width: 450px;">
+            <span class="close-btn interactive-btn" id="close-kko-game-btn">&times;</span>
+            <h3 id="kko-game-title">🎯 Game 1: Tebak Level Kognitif</h3>
+            <div id="kko-game-area" style="text-align: center; margin-top: 20px;">
+                <h4 style="color: var(--color-primary); margin-bottom: 25px;">Level: <span id="kko-game-level">1</span> | Skor: <span id="kko-game-score">0</span></h4>
+                
+                <div id="kko-display" style="font-size: 2.2em; font-weight: 700; color: var(--color-secondary); padding: 15px; border: 2px dashed #ccc; border-radius: 8px; margin-bottom: 25px;">
+                    </div>
+
+                <div id="kko-level-options" class="row">
+                    </div>
+                
+                <div id="kko-feedback-message" style="margin-top: 15px; font-weight: bold;"></div>
+                <button class="btn btn-primary interactive-btn" id="kko-next-kko-btn" style="margin-top: 20px; display: none;">KKO Selanjutnya</button>
+                <button class="btn btn-primary interactive-btn" id="kko-restart-game-btn" style="margin-top: 20px; display: none;">Mulai Ulang</button>
+            </div>
+        </div>
+    </div>
+    <div id="susun-kata-modal" class="modal">
+        <div class="modal-content quiz-content" style="max-width: 600px;">
+            <span class="close-btn interactive-btn" id="close-susun-kata-btn">&times;</span>
+            <h3 id="susun-kata-title">🧩 Game 2: Susun Kata Kunci</h3>
+            <div id="susun-kata-area" style="text-align: center; margin-top: 20px;">
+                <h4 style="color: var(--color-primary); margin-bottom: 15px;">Target: **<span id="susun-kata-clue" style="color: var(--color-game-susun);"></span>** | Skor: <span id="susun-kata-score">0</span></h4>
+                
+                <div id="target-sentence" style="min-height: 50px; border: 2px dashed #ccc; padding: 10px; margin-top: 15px; margin-bottom: 20px; background-color: #f9f9f9; border-radius: 8px; font-size: 1.2em; text-align: left;">
+                    </div>
+
+                <div id="word-tiles-area" style="margin-bottom: 20px;">
+                    </div>
+                
+                <div class="d-flex justify-content-center gap-2">
+                    <button class="btn interactive-btn" style="background-color: #6c757d; color: white; display: none;" id="susun-kata-undo-btn"><i class="fas fa-undo"></i> Batal</button>
+                    <button class="btn btn-primary interactive-btn" id="susun-kata-check-btn"><i class="fas fa-check"></i> Cek Jawaban</button>
+                </div>
+
+                <div id="susun-kata-feedback" style="margin-top: 15px; font-weight: bold;"></div>
+                <button class="btn btn-primary interactive-btn" id="susun-kata-next-btn" style="margin-top: 20px; display: none;">Kata Selanjutnya</button>
+                <button class="btn btn-primary interactive-btn" id="susun-kata-restart-btn" style="margin-top: 20px; display: none;">Mulai Ulang Game</button>
+            </div>
+        </div>
+    </div>
+    <script src="assets/vendor/jquery/jquery.min.js"></script>
+    <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/vendor/jquery.easing/jquery.easing.min.js"></script>
+    <script src="assets/vendor/php-email-form/validate.js"></script>
+    <script src="assets/vendor/waypoints/jquery.waypoints.min.js"></script>
+    <script src="assets/vendor/counterup/counterup.min.js"></script>
+    <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+    <script src="assets/vendor/venobox/venobox.min.js"></script>
+    <script src="assets/vendor/owl.carousel/owl.carousel.min.js"></script>
+    <script src="assets/vendor/typed.js/typed.min.js"></script>
+    <script src="assets/vendor/aos/aos.js"></script>
+
+    <script src="assets/js/main.js"></script>
+
+    <audio id="click-sound" src="click.mp3.mp3" preload="auto"></audio>
+
+    <script>
+        // ==========================================================
+        // >>> BANK SOAL LATIHAN & UJIAN AKHIR <<<
+        // ==========================================================
+        
+        // ==========================================================
+        // >>> BANK SOAL LATIHAN & UJIAN AKHIR (REVISI FINAL 🎯) <<<
+        // Soal disesuaikan secara ketat agar sesuai dengan topik per modul.
+        // ==========================================================
+        
+        // Modul 1: Pengertian & Tujuan (Fokus: Ranah, Tujuan, Jenis Penilaian) - 5 Soal
+        const modul1Questions = [
+            { text: "Apa tujuan utama dari **penilaian kognitif**?", options: ["Mengukur sikap siswa", "Mengukur keterampilan motorik", "Mengukur kemampuan intelektual (pengetahuan)", "Mengukur motivasi belajar"], answer: "Mengukur kemampuan intelektual (pengetahuan)" },
+            { text: "Penilaian kognitif fokus pada ranah...", options: ["Afektif", "Psikomotorik", "Pengetahuan", "Sikap"], answer: "Pengetahuan" },
+            { text: "Manakah yang merupakan manfaat paling esensial dari penilaian kognitif bagi guru?", options: ["Menentukan ekstrakurikuler siswa", "Dasar untuk perbaikan proses dan hasil pembelajaran", "Memberikan nilai tanpa umpan balik", "Mengukur kecepatan lari siswa"], answer: "Dasar untuk perbaikan proses dan hasil pembelajaran" },
+            { text: "Istilah yang paling tepat untuk mengukur hasil belajar ranah kognitif secara langsung adalah...", options: ["Observasi", "Tes", "Wawancara", "Jurnal"], answer: "Tes" },
+            { text: "Penilaian yang dilakukan di tengah proses pembelajaran untuk memantau kemajuan dan memberikan umpan balik disebut penilaian...", options: ["Diagnostik", "Formatif", "Sumatif", "Portofolio"], answer: "Formatif" } 
+        ];
+
+        // Modul 2: Teknik Evaluasi (Fokus: Validitas, Reliabilitas, Objektivitas, Kisi-kisi) - 5 Soal
+        const modul2Questions = [
+            { text: "Langkah pertama dan terpenting dalam menyusun tes kognitif yang baik adalah...", options: ["Membuat kunci jawaban", "Menyusun kisi-kisi soal", "Menentukan skor akhir", "Mencetak soal"], answer: "Menyusun kisi-kisi soal" },
+            { text: "Sebuah instrumen dikatakan **valid** jika...", options: ["Mudah dikerjakan", "Cepat diperiksa", "Mengukur apa yang seharusnya diukur", "Menggunakan bahasa yang sulit"], answer: "Mengukur apa yang seharusnya diukur" },
+            { text: "Jika hasil tes yang sama diperoleh secara konsisten pada pengukuran berulang, tes tersebut memiliki sifat...", options: ["Objektivitas", "Validitas", "Realiabilitas", "Kepraktisan"], answer: "Realiabilitas" },
+            { text: "Untuk memastikan **validitas isi (content validity)**, instrumen harus mencakup...", options: ["Pendapat ahli", "Seluruh materi yang diajarkan", "Tingkat kesulitan tinggi", "Hanya soal pilihan ganda"], answer: "Seluruh materi yang diajarkan" },
+            { text: "Syarat tes yang baik di mana skor tidak dipengaruhi oleh penilai, tetapi murni oleh kemampuan siswa, disebut...", options: ["Validitas", "Reliabilitas", "Objektivitas", "Kepraktisan"], answer: "Objektivitas" }
+        ];
+
+        // Modul 3: Instrumen Kognitif (Fokus: Taksonomi Bloom C1-C4) - 5 Soal
+        const modul3Questions = [
+            { text: "Tingkatan Taksonomi Bloom (Revisi) yang paling dasar dan berfokus pada ingatan adalah...", options: ["Menerapkan (C3)", "Memahami (C2)", "Mengingat (C1)", "Menganalisis (C4)"], answer: "Mengingat (C1)" },
+            { text: "Kata kerja operasional (KKO) 'Menjelaskan', 'Meringkas', dan 'Menginterpretasikan' berada pada tingkatan...", options: ["C1 (Mengingat)", "C2 (Memahami)", "C3 (Menerapkan)", "C4 (Menganalisis)"], answer: "C2 (Memahami)" },
+            { text: "Soal yang meminta siswa untuk **menggunakan rumus atau prosedur** yang baru dipelajari dalam skenario yang berbeda mengukur kemampuan...", options: ["Mengingat (C1)", "Memahami (C2)", "Menerapkan (C3)", "Menganalisis (C4)"], answer: "Menerapkan (C3)" },
+            { text: "Untuk mengukur kemampuan siswa dalam **memisahkan informasi menjadi bagian-bagian dan menentukan hubungan antarbagian**, digunakan tingkatan...", options: ["Menerapkan (C3)", "Menganalisis (C4)", "Mengevaluasi (C5)", "Mencipta (C6)"], answer: "Menganalisis (C4)" },
+            { text: "Dalam revisi Taksonomi Bloom (Anderson & Krathwohl), tingkatan ranah kognitif disajikan dalam bentuk...", options: ["Kata benda", "Kata sifat", "Kata kerja", "Angka"], answer: "Kata kerja" }
+        ];
+        
+        // Modul 4: Penyusunan Penilaian Kognitif (Fokus: HOTS & C4-C6) - 5 Soal
+        const modul4Questions = [
+            { text: "**HOTS (High Order Thinking Skills)** dimulai dari tingkatan Taksonomi Bloom yang mana?", options: ["C1 (Mengingat)", "C2 (Memahami)", "C3 (Menerapkan)", "C4 (Menganalisis)"], answer: "C4 (Menganalisis)" },
+            { text: "Kemampuan **Mencipta (C6)** berfokus pada aktivitas...", options: ["Membuat kesimpulan logis", "Membuat rekomendasi berdasarkan kriteria", "Menyusun produk/ide atau cara pandang baru", "Mengevaluasi kualitas bukti"], answer: "Menyusun produk/ide atau cara pandang baru" },
+            { text: "Soal yang meminta siswa untuk **menilai (judge)** keefektifan dua solusi berbeda mengukur tingkatan...", options: ["Menganalisis (C4)", "Mengevaluasi (C5)", "Mencipta (C6)", "Menerapkan (C3)"], answer: "Mengevaluasi (C5)" },
+            { text: "Salah satu ciri utama soal HOTS adalah...", options: ["Hanya menguji ingatan", "Memiliki satu jawaban tunggal yang jelas", "Memerlukan penalaran untuk menjawab permasalahan baru", "Menggunakan bahasa yang sulit dipahami"], answer: "Memerlukan penalaran untuk menjawab permasalahan baru" },
+            { text: "Manakah KKO yang paling spesifik mengukur kemampuan **Mencipta (C6)**?", options: ["Membedakan", "Mempertahankan", "Membangun", "Menghitung"], answer: "Membangun" }
+        ];
+
+        // Modul 5: Uji Kompetensi Akhir (Bank soal unik, 10 soal dari M1-M4)
+        // Bank ini akan diulang dua kali untuk mencapai total 20 soal ujian.
+        const finalExamQuestionsBank = [
+            // M1: Pengertian, Tujuan, Jenis Penilaian (2 Soal)
+            { text: "Tujuan utama dari **penilaian kognitif** adalah untuk mengukur aspek...", options: ["Afektif (Sikap)", "Psikomotorik (Keterampilan)", "Intelektual (Pengetahuan)", "Sosial Emosional"], answer: "Intelektual (Pengetahuan)" },
+            { text: "Penilaian yang dilakukan di akhir periode pembelajaran untuk menentukan pencapaian hasil belajar disebut penilaian...", options: ["Diagnostik", "Formatif", "Sumatif", "Portofolio"], answer: "Sumatif" },
+            
+            // M2: Teknik Evaluasi (2 Soal)
+            { text: "Langkah terpenting sebelum menulis butir soal adalah menyusun...", options: ["Kunci Jawaban", "Daftar Hadir", "Kisi-kisi soal", "Skor Maksimal"], answer: "Kisi-kisi soal" },
+            { text: "Sifat tes yang menyatakan bahwa instrumen tersebut menghasilkan data yang konsisten meskipun diujikan pada waktu atau kondisi berbeda disebut...", options: ["Validitas", "Objektivitas", "Realiabilitas", "Kepraktisan"], answer: "Realiabilitas" },
+            
+            // M3: Taksonomi Bloom C1-C4 (3 Soal)
+            { text: "Kata kerja operasional (KKO) 'Menganalisis', 'Membedakan', dan 'Mengorganisir' berada pada tingkat Taksonomi Bloom...", options: ["Mengingat (C1)", "Memahami (C2)", "Menerapkan (C3)", "Menganalisis (C4)"], answer: "Menganalisis (C4)" },
+            { text: "Tingkat kognitif **'Menerapkan (C3)'** berfokus pada kemampuan untuk...", options: ["Mengingat fakta", "Menggunakan konsep di situasi baru", "Membuat kesimpulan", "Menyusun hipotesis"], answer: "Menggunakan konsep di situasi baru" },
+            { text: "Manakah yang merupakan KKO untuk tingkatan **Mengingat (C1)**?", options: ["Menghitung", "Menyimpulkan", "Mendaftar", "Merancang"], answer: "Mendaftar" },
+            
+            // M4: HOTS, C5, C6 (3 Soal)
+            { text: "Level berpikir **HOTS (High Order Thinking Skills)** dimulai dari tingkatan Taksonomi Bloom...", options: ["C1 (Mengingat)", "C2 (Memahami)", "C3 (Menerapkan)", "C4 (Menganalisis)"], answer: "C4 (Menganalisis)" },
+            { text: "Soal yang meminta siswa untuk **membuat rekomendasi** atau **mempertahankan pendapat** berdasarkan kriteria tertentu mengukur tingkat...", options: ["Menerapkan (C3)", "Menganalisis (C4)", "Mengevaluasi (C5)", "Mencipta (C6)"], answer: "Mengevaluasi (C5)" },
+            { text: "Aktivitas 'Merancang sebuah eksperimen baru' berada pada tingkatan Taksonomi Bloom yang paling tinggi, yaitu...", options: ["Menganalisis", "Mengevaluasi", "Mencipta", "Menilai"], answer: "Mencipta" }
+        ];
+
+        // Konfigurasi Kuis (Tinggal disesuaikan nama bank soal)
+        const allQuestionBanks = {
+            1: { title: "Modul 1: Pengertian & Tujuan", bank: modul1Questions, isFinal: false },
+            2: { title: "Latihan Singkat Modul 2", bank: modul2Questions, isFinal: false },
+            3: { title: "Latihan Soal Modul 3", bank: modul3Questions, isFinal: false },
+            4: { title: "Tes Pemahaman HOTS Modul 4", bank: modul4Questions, isFinal: false },
+            5: { title: "Ujian Kompetensi Akhir", bank: finalExamQuestionsBank, isFinal: true }
+        };
+        
+        // ==========================================================
+        // >>> BANK SOAL GAME INTERAKTIF (MODUL 6) <<<
+        // ==========================================================
+        
+        // GAME 1: TEBAK KKO (Bank Soal Diperluas untuk variasi lebih)
+        const kkoBank = [
+            { kko: "Menyebutkan", level: "C1 (Mengingat)", answer: "C1" },
+            { kko: "Meringkas", level: "C2 (Memahami)", answer: "C2" },
+            { kko: "Menghitung", level: "C3 (Menerapkan)", answer: "C3" },
+            { kko: "Menganalisis", level: "C4 (Menganalisis)", answer: "C4" },
+            { kko: "Menilai", level: "C5 (Mengevaluasi)", answer: "C5" },
+            { kko: "Merancang", level: "C6 (Mencipta)", answer: "C6" },
+            { kko: "Mengidentifikasi", level: "C1 (Mengingat)", answer: "C1" },
+            { kko: "Menjelaskan", level: "C2 (Memahami)", answer: "C2" },
+            { kko: "Menggunakan", level: "C3 (Menerapkan)", answer: "C3" },
+            { kko: "Mengorganisir", level: "C4 (Menganalisis)", answer: "C4" },
+            { kko: "Mempertahankan", level: "C5 (Mengevaluasi)", answer: "C5" },
+            { kko: "Menciptakan", level: "C6 (Mencipta)", answer: "C6" },
+            // KKO BARU UNTUK VARIETAS LEBIH BANYAK (Total 24)
+            { kko: "Mendaftar", level: "C1 (Mengingat)", answer: "C1" },
+            { kko: "Menginterpretasikan", level: "C2 (Memahami)", answer: "C2" },
+            { kko: "Melaksanakan", level: "C3 (Menerapkan)", answer: "C3" },
+            { kko: "Memecahkan", level: "C3 (Menerapkan)", answer: "C3" },
+            { kko: "Membedakan", level: "C4 (Menganalisis)", answer: "C4" },
+            { kko: "Mengkritisi", level: "C5 (Mengevaluasi)", answer: "C5" },
+            { kko: "Membentuk", level: "C6 (Mencipta)", answer: "C6" },
+            { kko: "Mengenali", level: "C1 (Mengingat)", answer: "C1" },
+            { kko: "Mengklasifikasikan", level: "C2 (Memahami)", answer: "C2" },
+            { kko: "Membandingkan", level: "C4 (Menganalisis)", answer: "C4" }, 
+            { kko: "Mendukung", level: "C5 (Mengevaluasi)", answer: "C5" },
+            { kko: "Mengembangkan", level: "C6 (Mencipta)", answer: "C6" },
+        ];
+        
+        // Konstanta Level Taksonomi Bloom
+        const bloomLevels = [
+            { id: "C1", name: "C1 Mengingat" },
+            { id: "C2", name: "C2 Memahami" },
+            { id: "C3", name: "C3 Menerapkan" },
+            { id: "C4", name: "C4 Menganalisis" },
+            { id: "C5", name: "C5 Mengevaluasi" },
+            { id: "C6", name: "C6 Mencipta" },
+        ];
+        
+        // GAME 2: SUSUN KATA
+        const susunKataBank = [
+            { word: "TAKSONOMI BLOOM", clue: "Sistem hierarki tujuan pembelajaran kognitif" },
+            { word: "MENGANALISIS", clue: "Tingkat kognitif C4" },
+            { word: "MENGINGAT", clue: "Tingkat kognitif paling dasar (C1)" },
+            { word: "VALIDITAS", clue: "Mengukur apa yang seharusnya diukur" },
+            { word: "RELIABILITAS", clue: "Konsistensi hasil pengukuran" },
+            { word: "HOTS", clue: "Kemampuan berpikir tingkat tinggi" },
+            { word: "KOGNITIF", clue: "Ranah yang berkaitan dengan kemampuan berpikir" },
+            { word: "SUMATIF", clue: "Jenis penilaian di akhir periode" },
+        ];
+        
+        // ==========================================================
+        // >>> LOGIKA KUIS DINAMIS & GAME INTERAKTIF <<<
+        // ==========================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            // === 1. DOM Elements Umum ===
+            const body = document.body;
+            const themeToggle = document.getElementById('theme-toggle');
+            const aiModal = document.getElementById('ai-modal');
+            const aiSendBtn = document.getElementById('ai-send-btn');
+            const aiQuestionInput = document.getElementById('ai-question');
+            const aiResponseArea = document.getElementById('ai-response');
+            const notificationArea = document.getElementById('notification-area');
+            const startQuizBtn = document.getElementById('start-quiz-btn');
+            const quizModal = document.getElementById('quiz-modal');
+            const nextQuestionBtn = document.getElementById('next-question-btn');
+            const submitQuizBtn = document.getElementById('submit-quiz-btn');
+            const quizProgress = document.getElementById('quiz-progress');
+            const quizProgressText = document.getElementById('quiz-progress-text');
+            const quizResultArea = document.getElementById('quiz-result');
+            const openAIChatNav = document.getElementById('open-ai-chat-nav');
+            const quizTitle = document.getElementById('quiz-title'); 
+            const interactiveButtons = document.querySelectorAll('.interactive-btn'); 
+            const clickSound = document.getElementById('click-sound'); 
+            
+            // === DOM Elements Game 1 (KKO) ===
+            const kkoGameModal = document.getElementById('kko-game-modal');
+            const kkoDisplay = document.getElementById('kko-display');
+            const kkoLevelOptions = document.getElementById('kko-level-options');
+            const kkoFeedbackMessage = document.getElementById('kko-feedback-message');
+            const kkoNextKkoBtn = document.getElementById('kko-next-kko-btn');
+            const kkoRestartGameBtn = document.getElementById('kko-restart-game-btn');
+            const kkoGameLevelDisplay = document.getElementById('kko-game-level');
+            const kkoGameScoreDisplay = document.getElementById('kko-game-score');
+            
+            // === DOM Elements Game 2 (Susun Kata) ===
+            const susunKataModal = document.getElementById('susun-kata-modal');
+            const susunKataClue = document.getElementById('susun-kata-clue');
+            const susunKataScoreDisplay = document.getElementById('susun-kata-score');
+            const targetSentence = document.getElementById('target-sentence');
+            const wordTilesArea = document.getElementById('word-tiles-area');
+            const susunKataUndoBtn = document.getElementById('susun-kata-undo-btn');
+            const susunKataCheckBtn = document.getElementById('susun-kata-check-btn');
+            const susunKataFeedback = document.getElementById('susun-kata-feedback');
+            const susunKataNextBtn = document.getElementById('susun-kata-next-btn');
+            const susunKataRestartBtn = document.getElementById('susun-kata-restart-btn');
+
+
+            // === 2. Variabel Kuis ===
+            let currentQuestionIndex = 0;
+            let userAnswers = [];
+            const FINAL_EXAM_SIZE = 20; 
+            const PRACTICE_QUIZ_SIZE = 5; 
+            let activeQuizConfig = {};
+            let totalQuestionsToAsk = 0;
+            
+            // === Variabel Game 1 (KKO) ===
+            let kkoCurrentKkoIndex = 0;
+            let kkoCurrentScore = 0;
+            let kkoCurrentKkoList = [];
+            const KKO_MAX_GAME_LEVEL = 10; 
+            
+            // === Variabel Game 2 (Susun Kata) ===
+            let currentSusunIndex = 0;
+            let susunCurrentScore = 0;
+            let susunCurrentList = [];
+            const SUSUN_MAX_LEVEL = 5;
+
+
+            // === 3. Fungsi Utility Umum ===
+            const playSoundClick = () => {
+                if (clickSound) {
+                    clickSound.currentTime = 0; 
+                    clickSound.play().catch(e => console.warn("Gagal memutar suara:", e));
+                }
+            };
+            
+            interactiveButtons.forEach(button => {
+                button.addEventListener('click', playSoundClick);
+            });
+             document.querySelectorAll('.nav-menu a').forEach(navLink => {
+                navLink.addEventListener('click', playSoundClick);
+            });
+            document.getElementById('question-area').addEventListener('change', playSoundClick);
+            
+            // PERUBAHAN FUNGSI close/open Modal
+            const openModal = (modal) => {
+                modal.style.display = 'flex'; // Menggunakan flex untuk centering
+            };
+            
+            const closeModal = (modal) => {
+                modal.style.display = 'none';
+            };
+            
+            const showNotification = (message, type = 'default') => {
+                notificationArea.textContent = message;
+                notificationArea.className = 'notification'; 
+                notificationArea.classList.add('show'); 
+                if (type === 'success') {
+                    notificationArea.classList.add('success');
+                } else if (type === 'error') {
+                    notificationArea.classList.add('error');
+                }
+                setTimeout(() => {
+                    notificationArea.classList.remove('show');
+                }, 3000); 
+            };
+            
+            // Fisher-Yates Shuffle Algorithm
+            const shuffleArray = (array) => {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]]; 
+                }
+                return array;
+            };
+
+            // === 4. Light/Dark Mode Logic ===
+            const toggleTheme = () => {
+                body.classList.toggle('dark-theme');
+                const isDark = body.classList.contains('dark-theme');
+                localStorage.setItem('theme', isDark ? 'dark' : 'light');
+                themeToggle.innerHTML = isDark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+            };
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                body.classList.add('dark-theme');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            } else {
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            }
+            if (themeToggle) {
+                themeToggle.addEventListener('click', toggleTheme);
+            }
+            
+            // === 5. Tanya AI Modal Logic ===
+            const openAIModal = () => {
+                openModal(aiModal); // Menggunakan fungsi baru openModal
+                aiResponseArea.innerHTML = '<p>Jawaban AI akan ditampilkan di sini.</p>';
+                aiQuestionInput.value = '';
+            };
+
+            document.getElementById('ai-toggle-btn').addEventListener('click', openAIModal);
+            if (openAIChatNav) {
+                openAIChatNav.addEventListener('click', openAIModal); 
+            }
+
+            aiModal.querySelector('.close-btn').addEventListener('click', () => closeModal(aiModal));
+
+            window.addEventListener('click', (event) => {
+                // Hanya tutup jika yang diklik adalah area background modal
+                if (event.target === aiModal) closeModal(aiModal);
+                if (event.target === quizModal) closeModal(quizModal);
+                if (event.target === kkoGameModal) closeModal(kkoGameModal); 
+                if (event.target === susunKataModal) closeModal(susunKataModal); 
+            });
+            
+            const getAiResponse = (question) => {
+                const lowerQuestion = question.toLowerCase();
+                if (lowerQuestion.includes("kognitif") || lowerQuestion.includes("pengertian")) {
+                    return "<p>Penilaian kognitif adalah proses pengukuran kemampuan intelektual, seperti pengetahuan, pemahaman, dan kemampuan berpikir kritis, pada peserta didik.</p>";
+                } else if (lowerQuestion.includes("skala") || lowerQuestion.includes("bloom")) {
+                    return "<p>Skala yang umum digunakan adalah **Taksonomi Bloom (revisi)**, yang mencakup Mengingat, Memahami, Menerapkan, Menganalisis, Mengevaluasi, dan Mencipta.</p>";
+                } else if (lowerQuestion.includes("hots") || lowerQuestion.includes("berpikir tingkat tinggi")) {
+                    return "<p>**HOTS (High Order Thinking Skills)** dalam Taksonomi Bloom meliputi tingkatan C4 (Menganalisis), C5 (Mengevaluasi), dan C6 (Mencipta).</p>";
+                } else if (lowerQuestion.includes("instrumen") || lowerQuestion.includes("soal")) {
+                     return "<p>Penyusunan instrumen penilaian kognitif yang baik dimulai dari **perumusan tujuan** hingga **penulisan butir soal** berdasarkan kisi-kisi dan Taksonomi Bloom.</p>";
+                } else {
+                    return "<p>Saya asisten AI fokus pada Evaluasi Pembelajaran dan **Penilaian Kognitif**. Coba ajukan pertanyaan yang spesifik tentang modul!</p>";
+                }
+            };
+
+            aiSendBtn.addEventListener('click', () => {
+                const question = aiQuestionInput.value.trim();
+                if (question) {
+                    aiResponseArea.innerHTML = `<p style="color: var(--color-secondary);">🤖 AI sedang memproses...</p>`;
+                    setTimeout(() => {
+                        aiResponseArea.innerHTML = getAiResponse(question);
+                    }, 1500); 
+                } else {
+                    showNotification('⚠️ Masukkan pertanyaan terlebih dahulu.', 'error');
+                }
+            });
+
+            // === 6. Quiz Logic (Dynamic for Practice & Final) ===
+            
+            const getQuestion = (index) => {
+                if (activeQuizConfig.isFinal) {
+                    // Menggunakan modulo untuk mengulang soal hingga 20
+                    return activeQuizConfig.bank[index % activeQuizConfig.bank.length];
+                }
+                return activeQuizConfig.bank[index];
+            };
+            
+            const renderQuestion = (index) => {
+                const q = getQuestion(index);
+                const displayIndex = index + 1;
+
+                document.getElementById('question-area').innerHTML = `
+                    <h4 style="color: var(--color-primary);">Soal ${displayIndex} dari ${totalQuestionsToAsk}:</h4>
+                    <p><strong>${q.text}</strong></p>
+                    <form id="quiz-form">
+                        ${q.options.map((option, i) => `
+                            <label>
+                                <input type="radio" name="answer" value="${option}" id="option-${i}"
+                                    ${userAnswers[index] === option ? 'checked' : ''}>
+                                ${option}
+                            </label>
+                        `).join('')}
+                    </form>
+                `;
+                
+                const form = document.getElementById('quiz-form');
+                form.addEventListener('change', () => {
+                    const selected = form.querySelector('input[name="answer"]:checked');
+                    if (selected) {
+                        userAnswers[index] = selected.value;
+                        nextQuestionBtn.disabled = false; 
+                    }
+                });
+                
+                nextQuestionBtn.style.display = (index === totalQuestionsToAsk - 1) ? 'none' : 'inline-block';
+                submitQuizBtn.style.display = (index === totalQuestionsToAsk - 1) ? 'inline-block' : 'none';
+                nextQuestionBtn.disabled = !userAnswers[index]; 
+            };
+
+            const updateProgress = () => {
+                // Perbaikan: Hanya hitung soal yang sudah dijawab untuk progress bar
+                const answeredQuestions = userAnswers.filter(answer => answer !== null).length;
+                const progressValue = (answeredQuestions / totalQuestionsToAsk) * 100;
+                
+                // Teks progress harus menunjukkan soal saat ini, kecuali saat kuis sudah selesai
+                const progressTextNumber = (currentQuestionIndex >= totalQuestionsToAsk) ? totalQuestionsToAsk : currentQuestionIndex + 1;
+
+                quizProgress.style.width = `${progressValue}%`;
+                quizProgressText.textContent = `Soal ${progressTextNumber} dari ${totalQuestionsToAsk}`;
+            };
+
+            const startQuiz = (modulNum) => {
+                activeQuizConfig = allQuestionBanks[modulNum];
+                totalQuestionsToAsk = activeQuizConfig.isFinal ? FINAL_EXAM_SIZE : PRACTICE_QUIZ_SIZE;
+
+                quizTitle.textContent = `${activeQuizConfig.title} (${activeQuizConfig.isFinal ? FINAL_EXAM_SIZE : PRACTICE_QUIZ_SIZE} Soal)`;
+                currentQuestionIndex = 0;
+                userAnswers = Array(totalQuestionsToAsk).fill(null);
+                quizResultArea.style.display = 'none';
+                openModal(quizModal); // Menggunakan fungsi baru openModal
+                renderQuestion(currentQuestionIndex);
+                updateProgress();
+            }
+
+            // Listener untuk tombol Latihan di Modul Pembelajaran (Modul 1-4)
+            document.querySelectorAll('.btn-latihan').forEach(button => {
+                 button.addEventListener('click', (e) => {
+                    const modulNum = parseInt(e.currentTarget.getAttribute('data-modul'));
+                    if (modulNum >= 1 && modulNum <= 4) {
+                        startQuiz(modulNum);
+                    }
+                });
+            });
+            
+            document.getElementById('close-quiz-btn').addEventListener('click', () => closeModal(quizModal));
+            
+            nextQuestionBtn.addEventListener('click', () => {
+                if (currentQuestionIndex < totalQuestionsToAsk - 1 && userAnswers[currentQuestionIndex] !== null) {
+                    currentQuestionIndex++;
+                    renderQuestion(currentQuestionIndex);
+                    updateProgress();
+                } else {
+                    showNotification('Pilih jawaban sebelum melanjutkan!', 'error');
+                }
+            });
+
+            submitQuizBtn.addEventListener('click', () => {
+                if (userAnswers[currentQuestionIndex] === null) {
+                    showNotification("Anda belum menjawab soal terakhir!", 'error');
+                    return;
+                }
+                
+                currentQuestionIndex = totalQuestionsToAsk;
+                updateProgress();
+
+                let correctCount = 0;
+                for (let i = 0; i < totalQuestionsToAsk; i++) {
+                    const q = getQuestion(i);
+                    if (userAnswers[i] === q.answer) {
+                        correctCount++;
+                    }
+                }
+                
+                const score = (correctCount / totalQuestionsToAsk) * 100;
+                const isPassed = score >= 70; 
+                
+                document.getElementById('question-area').innerHTML = `<h4>✅ ${activeQuizConfig.isFinal ? 'Ujian Selesai!' : 'Latihan Selesai!'} Hasil Anda:</h4>`;
+
+                quizResultArea.style.display = 'block';
+                quizResultArea.innerHTML = `
+                    <p>Total Soal Dijawab: <strong>${totalQuestionsToAsk}</strong></p>
+                    <p>Jawaban Benar: <strong style="color: var(--color-success);">${correctCount}</strong></p>
+                    <p>Jawaban Salah: <strong style="color: var(--color-error);">${totalQuestionsToAsk - correctCount}</strong></p>
+                    <p><h3>Skor Akhir Anda: <span style="color: ${isPassed ? 'var(--color-success)' : 'var(--color-error)'}">${score.toFixed(0)}</span></h3></p>
+                    <p style="text-align: center; margin-top: 20px; font-style: italic;">
+                        ${isPassed ? 'Selamat! Anda kompeten di bidang ini.' : 'Perlu memperdalam materi, coba lagi!'}
+                    </p>
+                `;
+                
+                showNotification(`Selesai. Skor Anda: ${score.toFixed(0)}`, isPassed ? 'success' : 'error');
+
+                nextQuestionBtn.style.display = 'none';
+                submitQuizBtn.style.display = 'none';
+            });
+            
+            // Inisialisasi Tombol Aksi Modul Lain (Simulasi Navigasi Video/Materi placeholder)
+            document.querySelectorAll('.btn-video, .btn-materi-btn').forEach(button => {
+                // Exclude links with real URLs (like the YouTube link)
+                if (button.getAttribute('href') === 'Instrumen Kognitif.pdf' || button.tagName === 'BUTTON') { 
+                    button.addEventListener('click', (e) => {
+                        const btnType = e.currentTarget.textContent.trim();
+                        // Get module name from the list item span
+                        const modulElement = e.currentTarget.closest('.list-group-item').querySelector('span');
+                        const modulText = modulElement ? modulElement.textContent.trim() : 'Modul';
+                        
+                        // For Modul 1 Materi, the data-modul is '1-materi', simplify the text
+                        const displayModulText = modulText.split('.')[0].trim();
+                        
+                        showNotification(`Navigasi ke halaman: ${btnType} ${displayModulText} (Simulasi Konten)`, 'default');
+                    });
+                }
+            });
+
+            
+            // ==========================================================
+            // === 7. GAME INTERAKTIF 1 LOGIC: TEBAK KKO (MODUL 6) ===
+            // ==========================================================
+            const startKkoGameBtn = document.getElementById('start-kko-game-btn');
+            
+            const generateKkoGameList = () => {
+                const shuffledBank = shuffleArray([...kkoBank]);
+                kkoCurrentKkoList = shuffledBank.slice(0, KKO_MAX_GAME_LEVEL);
+            };
+
+            const renderKkoGameQuestion = () => {
+                if (kkoCurrentKkoIndex >= KKO_MAX_GAME_LEVEL) {
+                    showKkoGameResult();
+                    return;
+                }
+                
+                const kkoItem = kkoCurrentKkoList[kkoCurrentKkoIndex];
+                kkoDisplay.textContent = kkoItem.kko;
+                kkoFeedbackMessage.textContent = '';
+                kkoNextKkoBtn.style.display = 'none';
+                kkoGameLevelDisplay.textContent = kkoCurrentKkoIndex + 1;
+                kkoGameScoreDisplay.textContent = kkoCurrentScore;
+                kkoRestartGameBtn.style.display = 'none';
+                
+                kkoLevelOptions.innerHTML = bloomLevels.map(level => `
+                    <div class="col-6 mb-3">
+                        <button class="btn btn-secondary interactive-btn w-100 kko-option" 
+                            data-answer="${level.id}"
+                            style="background-color: var(--color-game-kko); color: white;">
+                            ${level.name}
+                        </button>
+                    </div>
+                `).join('');
+                
+                document.querySelectorAll('.kko-option').forEach(button => {
+                    button.addEventListener('click', handleKkoGameAnswer);
+                });
+            };
+
+            const handleKkoGameAnswer = (e) => {
+                const selectedAnswer = e.currentTarget.getAttribute('data-answer');
+                const kkoItem = kkoCurrentKkoList[kkoCurrentKkoIndex];
+                
+                document.querySelectorAll('.kko-option').forEach(button => {
+                    button.disabled = true;
+                    if (button.getAttribute('data-answer') === kkoItem.answer) {
+                        button.style.backgroundColor = 'var(--color-success)'; 
+                    } else if (button.getAttribute('data-answer') === selectedAnswer) {
+                         button.style.backgroundColor = 'var(--color-error)'; 
+                    }
+                });
+                
+                if (selectedAnswer === kkoItem.answer) {
+                    kkoCurrentScore++;
+                    kkoFeedbackMessage.innerHTML = `<span style="color: var(--color-success);">✅ BENAR! KKO '${kkoItem.kko}' adalah ${kkoItem.level}.</span>`;
+                } else {
+                    kkoFeedbackMessage.innerHTML = `<span style="color: var(--color-error);">❌ SALAH! Jawaban yang benar adalah ${kkoItem.level}.</span>`;
+                }
+                
+                kkoGameScoreDisplay.textContent = kkoCurrentScore;
+                kkoNextKkoBtn.style.display = 'inline-block';
+            };
+
+            const showKkoGameResult = () => {
+                kkoDisplay.innerHTML = `<h4 style="color: var(--color-primary);">Game Selesai!</h4>`;
+                kkoLevelOptions.innerHTML = `<p>Anda berhasil menjawab benar <strong>${kkoCurrentScore}</strong> dari ${KKO_MAX_GAME_LEVEL} KKO.</p>`;
+                kkoFeedbackMessage.innerHTML = `<span style="font-size: 1.2em; color: ${kkoCurrentScore >= 7 ? 'var(--color-success)' : 'var(--color-error)'}">
+                    ${kkoCurrentScore >= 7 ? 'Hebat! Penguasaan Taksonomi Bloom Anda sangat baik.' : 'Terus berlatih untuk menguasai Taksonomi Bloom.'}
+                    </span>`;
+                kkoNextKkoBtn.style.display = 'none';
+                kkoRestartGameBtn.style.display = 'inline-block';
+            };
+            
+            const startKkoGame = () => {
+                kkoCurrentKkoIndex = 0;
+                kkoCurrentScore = 0;
+                generateKkoGameList();
+                openModal(kkoGameModal); // Menggunakan fungsi baru openModal
+                renderKkoGameQuestion();
+            };
+
+            startKkoGameBtn.addEventListener('click', startKkoGame);
+            document.getElementById('close-kko-game-btn').addEventListener('click', () => closeModal(kkoGameModal));
+            
+            kkoNextKkoBtn.addEventListener('click', () => {
+                kkoCurrentKkoIndex++;
+                renderKkoGameQuestion();
+            });
+
+            kkoRestartGameBtn.addEventListener('click', startKkoGame);
+
+            // ==========================================================
+            // === 8. GAME INTERAKTIF 2 LOGIC: SUSUN KATA (MODUL 6) ===
+            // ==========================================================
+            const startSusunKataBtn = document.getElementById('start-susun-kata-btn');
+            
+            const generateSusunKataList = () => {
+                const shuffledBank = shuffleArray([...susunKataBank]);
+                susunCurrentList = shuffledBank.slice(0, SUSUN_MAX_LEVEL);
+            };
+
+            const renderSusunKataQuestion = () => {
+                if (currentSusunIndex >= SUSUN_MAX_LEVEL) {
+                    showSusunKataResult();
+                    return;
+                }
+                
+                const currentItem = susunCurrentList[currentSusunIndex];
+                
+                // Tampilkan Level Game di Keterangan
+                susunKataClue.textContent = `Level ${currentSusunIndex + 1}: ${currentItem.clue}`;
+                susunKataScoreDisplay.textContent = susunCurrentScore;
+                
+                // Gunakan Input Teks
+                targetSentence.style.display = 'none';
+                wordTilesArea.innerHTML = `
+                    <div style="margin-bottom: 20px;">
+                        <input type="text" id="susun-kata-input" class="form-control" 
+                            placeholder="Ketik kata kunci di sini (tanpa spasi untuk kata majemuk, misal: TAKSONOMIBLOOM)" 
+                            style="font-size: 1.2em; text-align: center; padding: 15px;">
+                    </div>
+                `;
+                
+                // Tampilkan Kontrol
+                susunKataUndoBtn.style.display = 'none';
+                susunKataCheckBtn.style.display = 'inline-block'; 
+                
+                susunKataFeedback.textContent = '';
+                susunKataNextBtn.style.display = 'none';
+                susunKataRestartBtn.style.display = 'none';
+                susunKataCheckBtn.disabled = false;
+            };
+
+            susunKataCheckBtn.addEventListener('click', () => {
+                const currentItem = susunCurrentList[currentSusunIndex];
+                
+                // Target: Bersihkan spasi dan ubah ke huruf besar (contoh: "TAKSONOMI BLOOM" -> "TAKSONOMIBLOOM")
+                const targetWordClean = currentItem.word.toUpperCase().replace(/\s/g, ''); 
+                
+                const susunKataInput = document.getElementById('susun-kata-input');
+                if (!susunKataInput) {
+                    showNotification('Error: Input teks tidak ditemukan.', 'error');
+                    return;
+                }
+                
+                // User Input: Bersihkan spasi dan ubah ke huruf besar
+                const userGuess = susunKataInput.value.toUpperCase().replace(/\s/g, ''); 
+
+                // Nonaktifkan tombol cek saat mengecek jawaban
+                susunKataCheckBtn.disabled = true; 
+                
+                if (userGuess === targetWordClean) {
+                    susunCurrentScore++;
+                    susunKataFeedback.innerHTML = `<span style="color: var(--color-success);">✅ BENAR! Kata: ${currentItem.word.toUpperCase()}</span>`;
+                    susunKataNextBtn.style.display = 'inline-block';
+                    susunKataInput.disabled = true; // Nonaktifkan input setelah benar
+                } else {
+                    susunKataFeedback.innerHTML = `<span style="color: var(--color-error);">❌ SALAH! Jawaban yang dicari: ${currentItem.word.toUpperCase().replace(/\s/g, ' ')}. Coba lagi!</span>`;
+                    susunKataCheckBtn.disabled = false; // Boleh coba lagi
+                    susunKataInput.select(); // Pilih teks di input untuk memudahkan coba lagi
+                }
+                susunKataScoreDisplay.textContent = susunCurrentScore;
+            });
+            
+            const showSusunKataResult = () => {
+                susunKataClue.textContent = `Game Selesai!`;
+                
+                // Hapus konten area game
+                wordTilesArea.innerHTML = '';
+                
+                // Gunakan targetSentence untuk menampilkan hasil skor
+                targetSentence.style.display = 'block';
+                targetSentence.style.textAlign = 'center';
+                targetSentence.style.backgroundColor = 'var(--color-card-light)';
+                targetSentence.style.border = 'none';
+                targetSentence.innerHTML = `<p style="font-size: 1.1em;">Anda berhasil menyusun <strong>${susunCurrentScore}</strong> dari ${SUSUN_MAX_LEVEL} kata kunci.</p>`;
+
+                susunKataFeedback.innerHTML = `<span style="font-size: 1.2em; color: ${susunCurrentScore >= 3 ? 'var(--color-success)' : 'var(--color-error)'}">
+                    ${susunCurrentScore >= 3 ? 'Luar Biasa! Pemahaman istilah kunci Anda bagus.' : 'Terus hafalkan istilah kunci evaluasi.'}
+                    </span>`;
+                
+                susunKataNextBtn.style.display = 'none';
+                susunKataUndoBtn.style.display = 'none';
+                susunKataCheckBtn.style.display = 'none';
+                susunKataRestartBtn.style.display = 'inline-block';
+            };
+
+            const startSusunKataGame = () => {
+                currentSusunIndex = 0;
+                susunCurrentScore = 0;
+                generateSusunKataList();
+                openModal(susunKataModal); // Menggunakan fungsi baru openModal
+                // Pastikan targetSentence disembunyikan saat mulai game
+                targetSentence.style.display = 'none'; 
+                renderSusunKataQuestion();
+            };
+
+            startSusunKataBtn.addEventListener('click', startSusunKataGame);
+            document.getElementById('close-susun-kata-btn').addEventListener('click', () => closeModal(susunKataModal));
+            
+            susunKataNextBtn.addEventListener('click', () => {
+                currentSusunIndex++;
+                renderSusunKataQuestion();
+            });
+
+            susunKataRestartBtn.addEventListener('click', startSusunKataGame);
+
+        });
+    </script>
+</body>
+</html>
